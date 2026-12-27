@@ -1,0 +1,31 @@
+{
+	"name": "tidal-true-shuffle",
+	"description": "True shuffle for large TIDAL playlists",
+	"type": "module",
+	"scripts": {
+		"watch": "concurrently \"pnpm:build --watch\" pnpm:serve",
+		"build": "rimraf ./dist && tsx esbuild.config.ts",
+		"serve": "http-server ./dist -p 3000 -s --cors -c-1"
+	},
+	"devDependencies": {
+		"@types/node": "^25.0.9",
+		"@types/react": "^19.3.4",
+		"concurrently": "^9.2.1",
+		"http-server": "^14.1.1",
+		"luna": "https://codeload.github.com/Inrixia/TidaLuna/tar.gz/f6bb983f2df55533db1ac3fe52ca21a93e4c7fa2",
+		"rimraf": "^6.1.2",
+		"tsx": "^4.21.0",
+		"typescript": "^5.9.3"
+	},
+	"author": {
+		"name": "huwie3d",
+		"url": "https://github.com/huwie3d",
+		"avatarUrl": "https://github.com/huwie3d.png"
+	},
+	"homepage": "https://github.com/huwie3d/tidal-true-shuffle",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/huwie3d/tidal-true-shuffle.git"
+	},
+	"license": "MIT"
+}

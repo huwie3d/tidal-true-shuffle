@@ -1,0 +1,12 @@
+{
+	"name": "TrueShuffle",
+	"description": "Shuffles your whole playlist, without repeating songs you have already heard",
+	"author": {
+		"name": "huwie3d",
+		"url": "https://github.com/huwie3d",
+		"avatarUrl": "https://github.com/huwie3d.png"
+	},
+	"exports": "./src/index.ts",
+	"homepage": "https://github.com/huwie3d/tidal-true-shuffle",
+	"license": "MIT"
+}
