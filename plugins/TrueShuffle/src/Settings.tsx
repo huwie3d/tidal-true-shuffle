@@ -36,7 +36,7 @@ export const Settings = () => {
 				desc="On: a fully random order, so one artist can play several times in a row. Off: songs by the same artist are spaced out. Applies on your next True Shuffle click"
 				tooltip="Pure Fisher-Yates"
 				checked={pureShuffle}
-				onChange={(_, checked) => setPureShuffle((settings.pureShuffle = checked))}
+				onChange={(_: unknown, checked: boolean) => setPureShuffle((settings.pureShuffle = checked))}
 			/>
 			<LunaSetting title={`Repeat songs after ${resetAt}% played`} desc={`Songs you have heard stay out until you have played ${resetAt}% of the playlist. At 0%, they can come back on every click`}>
 				<input
