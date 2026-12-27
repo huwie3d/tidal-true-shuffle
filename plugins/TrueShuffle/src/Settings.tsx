@@ -1,9 +1,9 @@
 import React from "react";
 
 import { ReactiveStore } from "@luna/core";
-import { LunaButtonSetting, LunaSetting, LunaSettings } from "@luna/ui";
+import { LunaButtonSetting, LunaSetting, LunaSettings, LunaSwitchSetting } from "@luna/ui";
 
-export const settings = await ReactiveStore.getPluginStorage("TrueShuffle", { resetAt: 80, shortcut: "Ctrl+Alt+T" });
+export const settings = await ReactiveStore.getPluginStorage("TrueShuffle", { resetAt: 80, pureShuffle: false, shortcut: "Ctrl+Alt+T" });
 
 export const PLAYED_PREFIX = "TrueShuffle.played.";
 
@@ -27,10 +27,18 @@ const shortcutOf = (event: React.KeyboardEvent) => {
 export const Settings = () => {
 	const [resetAt, setResetAt] = React.useState(settings.resetAt);
 	const [shortcut, setShortcut] = React.useState(settings.shortcut ?? "Ctrl+Alt+T");
+	const [pureShuffle, setPureShuffle] = React.useState(settings.pureShuffle);
 	const [done, setDone] = React.useState(false);
 	return (
 		<LunaSettings>
-			<LunaSetting title={`Reset at ${resetAt}%`} desc="Share of a playlist to hear before its history starts over. 0% starts over on every click">
+			<LunaSwitchSetting
+				title="Pure Fisher-Yates"
+				desc="On: a fully random order, so one artist can play several times in a row. Off: songs by the same artist are spaced out. Applies on your next True Shuffle click"
+				tooltip="Pure Fisher-Yates"
+				checked={pureShuffle}
+				onChange={(_, checked) => setPureShuffle((settings.pureShuffle = checked))}
+			/>
+			<LunaSetting title={`Repeat songs after ${resetAt}% played`} desc={`Songs you have heard stay out until you have played ${resetAt}% of the playlist. At 0%, they can come back on every click`}>
 				<input
 					type="range"
 					min={0}
@@ -56,14 +64,14 @@ export const Settings = () => {
 				/>
 			</LunaSetting>
 			<LunaButtonSetting
-				title="Reset history"
-				desc="Forget the songs already heard, in every playlist"
+				title="Clear listening history"
+				desc="Every song can be picked again, in all your playlists"
 				onClick={() => {
 					resetHistory();
 					setDone(true);
 				}}
 			>
-				{done ? "Done" : "Reset"}
+				{done ? "Cleared" : "Clear"}
 			</LunaButtonSetting>
 		</LunaSettings>
 	);

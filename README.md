@@ -35,8 +35,9 @@ Open a playlist and click **True Shuffle**. To go back to normal listening, just
 | --- | --- |
 | Click **True Shuffle** | Shuffles the songs you have not heard yet and starts playing |
 | Shift + click | Clears that playlist's history, then shuffles |
-| Settings slider | Sets the reset point, from 0 to 100% |
-| Settings **Reset** | Clears the history of every playlist |
+| **Pure Fisher-Yates** switch | Uses the plain [Fisher–Yates shuffle](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle), without spacing out artists |
+| **Repeat songs after** slider | Sets how much of a playlist to play before songs can come back, from 0 to 100% |
+| **Clear listening history** | Clears the history of every playlist |
 
 ## Development
 

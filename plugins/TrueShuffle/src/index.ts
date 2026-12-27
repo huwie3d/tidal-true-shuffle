@@ -148,7 +148,9 @@ async function trueShuffle(uuid: redux.ItemId) {
 	}
 
 	const artistsOf = (entry: any): unknown[] => (entry.item.artists ?? [entry.item.artist]).flatMap((artist: any) => artist?.id ?? []);
-	const songs = spread(shuffle(remaining.map(([, entry]) => entry)), artistsOf).map((entry): Song => [entry.item.id, entry.type]);
+	// Fisher-Yates, then artists spaced out unless the pure setting is on
+	const shuffled = shuffle(remaining.map(([, entry]) => entry));
+	const songs = (settings.pureShuffle ? shuffled : spread(shuffled, artistsOf)).map((entry): Song => [entry.item.id, entry.type]);
 	order = { uuid, pending: songs, queued: [] };
 	const first = takeBatch(order);
 
