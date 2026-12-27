@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/logo.png" width="128" alt="True Shuffle logo">
-</p>
-
 <h1 align="center">True Shuffle</h1>
 
 <p align="center">
