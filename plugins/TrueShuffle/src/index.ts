@@ -213,6 +213,34 @@ async function onClick(event: Event) {
 	}
 }
 
+// Configurable shortcut (Settings, default Ctrl+Alt+T), so external tools
+// (e.g. a Stream Deck key that focuses TIDAL and sends the keys) can start
+// True Shuffle without clicking the red button. Adding Shift also clears
+// the playlist history, like Shift+click.
+const onShortcut = (event: KeyboardEvent) => {
+	const shortcut = settings.shortcut?.trim();
+	if (!shortcut || event.repeat) return;
+	const parts = shortcut.split("+").map((part) => part.trim().toLowerCase());
+	const key = parts[parts.length - 1];
+	const code = key.length === 1 ? `Key${key.toUpperCase()}` : key;
+	if (event.code.toLowerCase() !== code.toLowerCase()) return;
+	if (event.ctrlKey !== parts.includes("ctrl") || event.altKey !== parts.includes("alt") || event.metaKey !== parts.includes("meta")) return;
+	// Shift is the reset variant, unless the shortcut itself includes it
+	const reset = event.shiftKey && !parts.includes("shift");
+	if (event.shiftKey !== parts.includes("shift") && !reset) return;
+	const target = event.target as HTMLElement | null;
+	if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+	event.preventDefault();
+	event.stopPropagation();
+	void onClick({
+		preventDefault: () => {},
+		stopPropagation: () => {},
+		shiftKey: reset || parts.includes("shift"),
+	} as MouseEvent);
+};
+window.addEventListener("keydown", onShortcut, true);
+unloads.add(() => window.removeEventListener("keydown", onShortcut, true));
+
 const RED = "#e5262c";
 const paint = (element: HTMLElement | SVGElement, styles: Record<string, string>, on: boolean) => {
 	for (const [property, value] of Object.entries(styles)) {
