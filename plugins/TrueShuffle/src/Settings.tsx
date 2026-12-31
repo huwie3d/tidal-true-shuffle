@@ -48,7 +48,7 @@ export const Settings = () => {
 					style={{ marginLeft: "auto", width: 200, accentColor: "#e5262c" }}
 				/>
 			</LunaSetting>
-			<LunaSetting title="Shortcut" desc="Click the field and press a key combination to start True Shuffle on the open playlist. Add Shift to also clear its history. Backspace clears it">
+			<LunaSetting title="Shortcut" desc="Click the field and press a key combination to start True Shuffle on the open playlist, or on the last shuffled one from any other page. Add Shift to also clear its history. Backspace clears it">
 				<input
 					type="text"
 					readOnly

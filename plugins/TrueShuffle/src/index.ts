@@ -196,14 +196,10 @@ const setLabel = (text: string) => {
 	if (node && node.textContent !== text) node.textContent = text;
 };
 
-async function onClick(event: Event) {
-	event.preventDefault();
-	event.stopPropagation();
-	const uuid = Playlist.currentUUID;
-	if (uuid === undefined || busy) return;
+async function run(uuid: redux.ItemId, forget: boolean) {
+	if (busy) return;
 	busy = true;
-	// Shift+click forgets what has been heard
-	if ((<MouseEvent>event).shiftKey) savePlayed(uuid, new Set());
+	if (forget) savePlayed(uuid, new Set());
 	setLabel("Loading...");
 	try {
 		await trueShuffle(uuid);
@@ -213,6 +209,14 @@ async function onClick(event: Event) {
 		busy = false;
 		setLabel(LABEL);
 	}
+}
+
+function onClick(event: Event) {
+	event.preventDefault();
+	event.stopPropagation();
+	const uuid = Playlist.currentUUID;
+	// Shift+click forgets what has been heard
+	if (uuid !== undefined) void run(uuid, (<MouseEvent>event).shiftKey);
 }
 
 // Configurable shortcut (Settings, default Ctrl+Alt+T), so external tools
@@ -234,11 +238,10 @@ const onShortcut = (event: KeyboardEvent) => {
 	if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
 	event.preventDefault();
 	event.stopPropagation();
-	void onClick({
-		preventDefault: () => {},
-		stopPropagation: () => {},
-		shiftKey: reset || parts.includes("shift"),
-	} as MouseEvent);
+	// The open playlist, or from any other page the last one shuffled
+	const uuid = Playlist.currentUUID ?? order?.uuid;
+	if (uuid === undefined) trace.msg.err("True Shuffle: open a playlist first");
+	else void run(uuid, reset);
 };
 window.addEventListener("keydown", onShortcut, true);
 unloads.add(() => window.removeEventListener("keydown", onShortcut, true));
