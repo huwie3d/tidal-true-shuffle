@@ -33,7 +33,7 @@ export const Settings = () => {
 		<LunaSettings>
 			<LunaSwitchSetting
 				title="Pure Fisher-Yates"
-				desc="Plain random order. Artists not spaced out."
+				desc="Fully random. The same artist can play twice in a row."
 				tooltip="Pure Fisher-Yates"
 				checked={pureShuffle}
 				onChange={(_: unknown, checked: boolean) => setPureShuffle((settings.pureShuffle = checked))}
