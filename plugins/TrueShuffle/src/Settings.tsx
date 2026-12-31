@@ -33,12 +33,12 @@ export const Settings = () => {
 		<LunaSettings>
 			<LunaSwitchSetting
 				title="Pure Fisher-Yates"
-				desc="On: a fully random order, so one artist can play several times in a row. Off: songs by the same artist are spaced out. Applies on your next True Shuffle click"
+				desc="Plain random order. Artists not spaced out."
 				tooltip="Pure Fisher-Yates"
 				checked={pureShuffle}
 				onChange={(_: unknown, checked: boolean) => setPureShuffle((settings.pureShuffle = checked))}
 			/>
-			<LunaSetting title={`Repeat songs after ${resetAt}% played`} desc={`Songs you have heard stay out until you have played ${resetAt}% of the playlist. At 0%, they can come back on every click`}>
+			<LunaSetting title={`Repeat after ${resetAt}%`} desc="Heard songs come back after this much is played.">
 				<input
 					type="range"
 					min={0}
@@ -48,7 +48,7 @@ export const Settings = () => {
 					style={{ marginLeft: "auto", width: 200, accentColor: "#e5262c" }}
 				/>
 			</LunaSetting>
-			<LunaSetting title="Shortcut" desc="Click the field and press a key combination to start True Shuffle on the open playlist, or on the last shuffled one from any other page. Add Shift to also clear its history. Backspace clears it">
+			<LunaSetting title="Shortcut" desc="Click, then press your keys. Shift also clears history.">
 				<input
 					type="text"
 					readOnly
@@ -64,8 +64,8 @@ export const Settings = () => {
 				/>
 			</LunaSetting>
 			<LunaButtonSetting
-				title="Clear listening history"
-				desc="Every song can be picked again, in all your playlists"
+				title="Clear history"
+				desc="Songs you've heard can play again."
 				onClick={() => {
 					resetHistory();
 					setDone(true);
