@@ -38,7 +38,7 @@ export const Settings = () => {
 				checked={pureShuffle}
 				onChange={(_: unknown, checked: boolean) => setPureShuffle((settings.pureShuffle = checked))}
 			/>
-			<LunaSetting title={`Repeat after ${resetAt}%`} desc="Heard songs come back after this much is played.">
+			<LunaSetting title={`Reset after ${resetAt}%`} desc="Heard songs come back after this much is played.">
 				<input
 					type="range"
 					min={0}

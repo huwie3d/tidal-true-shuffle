@@ -37,7 +37,7 @@ Open a playlist and click **True Shuffle**. To go back to normal listening, just
 | Shift + click | Clears that playlist's history, then shuffles |
 | **Ctrl+Alt+T** (can be changed in settings) | Shuffles the open playlist, or the last shuffled one from any other page. Add Shift to clear its history |
 | **Pure Fisher-Yates** switch | Uses the plain [Fisher–Yates shuffle](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle), without spacing out artists |
-| **Repeat after** slider | Sets how much of a playlist to play before songs can come back, from 0 to 100% |
+| **Reset after** slider | Sets how much of a playlist to play before songs can come back, from 0 to 100% |
 | **Clear history** | Clears the history of every playlist |
 
 ## Development
